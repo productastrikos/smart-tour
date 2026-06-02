@@ -1,0 +1,76 @@
+{
+  "transport": {
+    "flights": {
+      "arrivals": 42,
+      "departures": 38,
+      "onTime": 88,
+      "airports": ["SJO", "LIR"]
+    },
+    "roads": {
+      "congestionIndex": 62,
+      "avgTravelTime": 48,
+      "closures": 3,
+      "routes": [
+        { "id": "r1", "name": "Route 1 (San Jose - Limon)", "status": "normal", "congestion": 45 },
+        { "id": "r2", "name": "Route 27 (San Jose - Jaco)", "status": "moderate", "congestion": 68 },
+        { "id": "r3", "name": "Route 32 (San Jose - Limón)", "status": "closed", "congestion": 100 },
+        { "id": "r4", "name": "Route 34 (Pacific Coast)", "status": "normal", "congestion": 32 }
+      ]
+    },
+    "ferries": {
+      "active": 6,
+      "routes": ["Puntarenas-Nicoya", "Paquera-Puntarenas"],
+      "onTime": 92
+    },
+    "shuttles": {
+      "active": 145,
+      "passengers": 2840,
+      "routes": 28
+    }
+  },
+  "parkingByZone": [
+    { "zone": "San Jose Downtown", "total": 2400, "occupied": 1980, "utilization": 82.5 },
+    { "zone": "Manuel Antonio", "total": 600, "occupied": 574, "utilization": 95.7 },
+    { "zone": "Arenal", "total": 900, "occupied": 630, "utilization": 70.0 },
+    { "zone": "Tamarindo", "total": 1200, "occupied": 816, "utilization": 68.0 },
+    { "zone": "Monteverde", "total": 450, "occupied": 360, "utilization": 80.0 }
+  ],
+  "routes": [
+    {
+      "id": "route1",
+      "from": "Juan Santamaria Airport",
+      "fromLat": 9.99,
+      "fromLng": -84.21,
+      "to": "Arenal",
+      "toLat": 10.46,
+      "toLng": -84.70,
+      "travelers": 840,
+      "duration": 185,
+      "mode": "shuttle"
+    },
+    {
+      "id": "route2",
+      "from": "Juan Santamaria Airport",
+      "fromLat": 9.99,
+      "fromLng": -84.21,
+      "to": "Manuel Antonio",
+      "toLat": 9.39,
+      "toLng": -84.14,
+      "travelers": 620,
+      "duration": 160,
+      "mode": "shuttle"
+    },
+    {
+      "id": "route3",
+      "from": "Liberia Airport",
+      "fromLat": 10.59,
+      "fromLng": -85.54,
+      "to": "Tamarindo",
+      "toLat": 10.30,
+      "toLng": -85.84,
+      "travelers": 480,
+      "duration": 70,
+      "mode": "bus"
+    }
+  ]
+}

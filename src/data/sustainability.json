@@ -1,0 +1,41 @@
+{
+  "score": 87,
+  "carbonTrend": [
+    { "month": "Jan", "emissions": 4200, "offset": 5100, "net": -900 },
+    { "month": "Feb", "emissions": 4800, "offset": 5300, "net": -500 },
+    { "month": "Mar", "emissions": 5600, "offset": 5800, "net": -200 },
+    { "month": "Apr", "emissions": 5100, "offset": 5600, "net": -500 },
+    { "month": "May", "emissions": 5300, "offset": 5900, "net": -600 },
+    { "month": "Jun", "emissions": 5500, "offset": 6100, "net": -600 }
+  ],
+  "waterConsumption": [
+    { "month": "Jan", "liters": 125000 },
+    { "month": "Feb", "liters": 142000 },
+    { "month": "Mar", "liters": 168000 },
+    { "month": "Apr", "liters": 155000 },
+    { "month": "May", "liters": 162000 },
+    { "month": "Jun", "liters": 170000 }
+  ],
+  "wasteGeneration": [
+    { "month": "Jan", "kg": 18200, "recycled": 14560 },
+    { "month": "Feb", "kg": 20800, "recycled": 17264 },
+    { "month": "Mar", "kg": 24600, "recycled": 21120 },
+    { "month": "Apr", "kg": 21900, "recycled": 18615 },
+    { "month": "May", "kg": 22400, "recycled": 19712 },
+    { "month": "Jun", "kg": 23100, "recycled": 20559 }
+  ],
+  "ecoScoreByRegion": [
+    { "region": "Guanacaste", "score": 82 },
+    { "region": "Pacific Coast", "score": 88 },
+    { "region": "Central Valley", "score": 79 },
+    { "region": "Caribbean", "score": 91 },
+    { "region": "Osa Peninsula", "score": 95 },
+    { "region": "North", "score": 86 }
+  ],
+  "protectedAreas": {
+    "totalKm2": 14100,
+    "percentage": 27.6,
+    "nationalParks": 29,
+    "wildlifeRefuges": 58
+  }
+}

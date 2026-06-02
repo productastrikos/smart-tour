@@ -1,0 +1,19 @@
+{
+  "sensors": [
+    { "id": "cs-1",  "location": "Jacó Festival Zone",       "lat": 9.62,  "lng": -84.63, "count": 6840, "capacity": 8500,  "trend": "up" },
+    { "id": "cs-2",  "location": "Manuel Antonio Entrance",  "lat": 9.39,  "lng": -84.14, "count": 1820, "capacity": 2000,  "trend": "up" },
+    { "id": "cs-3",  "location": "Manuel Antonio Beach",     "lat": 9.38,  "lng": -84.14, "count": 1245, "capacity": 1500,  "trend": "stable" },
+    { "id": "cs-4",  "location": "Tamarindo Surf Zone",      "lat": 10.30, "lng": -85.84, "count": 4520, "capacity": 5200,  "trend": "up" },
+    { "id": "cs-5",  "location": "Arenal Park Entrance",     "lat": 10.46, "lng": -84.70, "count": 980,  "capacity": 2000,  "trend": "stable" },
+    { "id": "cs-6",  "location": "San José Convention Ctr",  "lat": 9.93,  "lng": -84.08, "count": 2450, "capacity": 3000,  "trend": "stable" },
+    { "id": "cs-7",  "location": "Monteverde Reserve",       "lat": 10.30, "lng": -84.82, "count": 620,  "capacity": 1200,  "trend": "up" },
+    { "id": "cs-8",  "location": "Limón Port Zone",          "lat": 9.99,  "lng": -83.03, "count": 2800, "capacity": 3500,  "trend": "down" },
+    { "id": "cs-9",  "location": "Corcovado NP Gate",        "lat": 8.54,  "lng": -83.55, "count": 180,  "capacity": 500,   "trend": "stable" },
+    { "id": "cs-10", "location": "Tortuguero Dock",          "lat": 10.54, "lng": -83.51, "count": 340,  "capacity": 800,   "trend": "stable" },
+    { "id": "cs-11", "location": "Poás Volcano Crater",      "lat": 10.22, "lng": -84.23, "count": 560,  "capacity": 900,   "trend": "stable" },
+    { "id": "cs-12", "location": "Puntarenas Ferry Terminal","lat": 9.97,  "lng": -84.83, "count": 820,  "capacity": 1500,  "trend": "up" },
+    { "id": "cs-13", "location": "Cahuita Beach",            "lat": 9.73,  "lng": -82.83, "count": 320,  "capacity": 800,   "trend": "stable" },
+    { "id": "cs-14", "location": "Nosara Beach",             "lat": 9.98,  "lng": -85.65, "count": 440,  "capacity": 700,   "trend": "up" },
+    { "id": "cs-15", "location": "SJO Airport Departures",   "lat": 9.99,  "lng": -84.21, "count": 2340, "capacity": 4000,  "trend": "stable" }
+  ]
+}

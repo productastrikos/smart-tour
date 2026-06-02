@@ -1,0 +1,52 @@
+{
+  "flows": [
+    {
+      "id": "f1",
+      "from": {"coordinates": [-84.21, 9.99], "name": "SJO Airport"},
+      "to":   {"coordinates": [-84.70, 10.46], "name": "Arenal Volcano"},
+      "flow": 840, "color": [0, 200, 107]
+    },
+    {
+      "id": "f2",
+      "from": {"coordinates": [-84.21, 9.99], "name": "SJO Airport"},
+      "to":   {"coordinates": [-84.14, 9.39],  "name": "Manuel Antonio"},
+      "flow": 620, "color": [59, 130, 246]
+    },
+    {
+      "id": "f3",
+      "from": {"coordinates": [-84.21, 9.99], "name": "SJO Airport"},
+      "to":   {"coordinates": [-84.82, 10.30], "name": "Monteverde"},
+      "flow": 490, "color": [245, 158, 11]
+    },
+    {
+      "id": "f4",
+      "from": {"coordinates": [-85.54, 10.59], "name": "LIR Airport"},
+      "to":   {"coordinates": [-85.84, 10.30], "name": "Tamarindo"},
+      "flow": 480, "color": [0, 200, 107]
+    },
+    {
+      "id": "f5",
+      "from": {"coordinates": [-84.21, 9.99], "name": "SJO Airport"},
+      "to":   {"coordinates": [-83.55, 8.54],  "name": "Corcovado NP"},
+      "flow": 280, "color": [139, 92, 246]
+    },
+    {
+      "id": "f6",
+      "from": {"coordinates": [-85.54, 10.59], "name": "LIR Airport"},
+      "to":   {"coordinates": [-84.70, 10.46], "name": "Arenal Volcano"},
+      "flow": 360, "color": [245, 158, 11]
+    },
+    {
+      "id": "f7",
+      "from": {"coordinates": [-84.70, 10.46], "name": "Arenal"},
+      "to":   {"coordinates": [-84.82, 10.30], "name": "Monteverde"},
+      "flow": 320, "color": [6, 182, 212]
+    },
+    {
+      "id": "f8",
+      "from": {"coordinates": [-84.14, 9.39],  "name": "Manuel Antonio"},
+      "to":   {"coordinates": [-84.63, 9.62],  "name": "Jacó"},
+      "flow": 410, "color": [249, 115, 22]
+    }
+  ]
+}

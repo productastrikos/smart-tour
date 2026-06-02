@@ -1,0 +1,102 @@
+{
+  "alerts": [
+    {
+      "id": "a1",
+      "type": "flood",
+      "severity": "critical",
+      "title": "Flash Flood Warning",
+      "description": "Heavy rainfall near Rio Pacuare causing flash flood risk",
+      "location": "Pacuare River Zone",
+      "lat": 9.88,
+      "lng": -83.72,
+      "timestamp": "2026-06-01T08:32:00Z",
+      "status": "active",
+      "owner": "Civil Defense",
+      "eta": "2026-06-01T12:00:00Z"
+    },
+    {
+      "id": "a2",
+      "type": "crowding",
+      "severity": "high",
+      "title": "High Visitor Density",
+      "description": "Manuel Antonio National Park at 95% capacity",
+      "location": "Manuel Antonio NP",
+      "lat": 9.39,
+      "lng": -84.14,
+      "timestamp": "2026-06-01T09:15:00Z",
+      "status": "active",
+      "owner": "Park Authority",
+      "eta": "2026-06-01T16:00:00Z"
+    },
+    {
+      "id": "a3",
+      "type": "road_closure",
+      "severity": "medium",
+      "title": "Road Closure - Route 32",
+      "description": "Landslide blocking Route 32 near Braulio Carrillo",
+      "location": "Route 32 KM 45",
+      "lat": 10.12,
+      "lng": -83.98,
+      "timestamp": "2026-06-01T07:00:00Z",
+      "status": "monitoring",
+      "owner": "MOPT",
+      "eta": "2026-06-01T18:00:00Z"
+    },
+    {
+      "id": "a4",
+      "type": "wildlife",
+      "severity": "medium",
+      "title": "Wildlife Crossing Alert",
+      "description": "Jaguar activity detected near tourist trail",
+      "location": "Corcovado NP",
+      "lat": 8.54,
+      "lng": -83.55,
+      "timestamp": "2026-06-01T06:45:00Z",
+      "status": "monitoring",
+      "owner": "SINAC",
+      "eta": null
+    },
+    {
+      "id": "a5",
+      "type": "rain",
+      "severity": "low",
+      "title": "Heavy Rain Advisory",
+      "description": "Afternoon showers expected in Central Valley",
+      "location": "San Jose Region",
+      "lat": 9.93,
+      "lng": -84.08,
+      "timestamp": "2026-06-01T10:00:00Z",
+      "status": "monitoring",
+      "owner": "IMN",
+      "eta": null
+    },
+    {
+      "id": "a6",
+      "type": "accident",
+      "severity": "high",
+      "title": "Vehicle Accident",
+      "description": "Tourist bus involved in minor accident on Route 27",
+      "location": "Route 27 KM 22",
+      "lat": 9.94,
+      "lng": -84.35,
+      "timestamp": "2026-06-01T08:55:00Z",
+      "status": "resolved",
+      "owner": "Transit Police",
+      "eta": null
+    },
+    {
+      "id": "a7",
+      "type": "crowding",
+      "severity": "low",
+      "title": "Moderate Crowding",
+      "description": "Arenal Volcano area visitor traffic above average",
+      "location": "Arenal Zone",
+      "lat": 10.46,
+      "lng": -84.70,
+      "timestamp": "2026-06-01T09:30:00Z",
+      "status": "monitoring",
+      "owner": "ICT",
+      "eta": null
+    }
+  ]
+}

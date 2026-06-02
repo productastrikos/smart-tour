@@ -1,0 +1,19 @@
+{
+  "services": [
+    { "id": "es-1",  "type": "hospital",   "name": "Hospital México",              "lat": 9.96,  "lng": -84.10, "phone": "2257-6282", "beds": 450 },
+    { "id": "es-2",  "type": "hospital",   "name": "Hospital Calderón Guardia",    "lat": 9.94,  "lng": -84.07, "phone": "2212-1000", "beds": 650 },
+    { "id": "es-3",  "type": "hospital",   "name": "Hospital Tony Facio (Limón)", "lat": 9.99,  "lng": -83.04, "phone": "2758-2580", "beds": 180 },
+    { "id": "es-4",  "type": "hospital",   "name": "Hospital Enrique Baltodano",   "lat": 10.00, "lng": -85.44, "phone": "2690-5500", "beds": 220 },
+    { "id": "es-5",  "type": "hospital",   "name": "Hospital de Quepos",           "lat": 9.44,  "lng": -84.16, "phone": "2777-0922", "beds": 90 },
+    { "id": "es-6",  "type": "police",     "name": "National Police HQ San José",  "lat": 9.94,  "lng": -84.07, "phone": "2295-3000", "units": 24 },
+    { "id": "es-7",  "type": "police",     "name": "Tourist Police Jacó",          "lat": 9.62,  "lng": -84.63, "phone": "800-8726927", "units": 8 },
+    { "id": "es-8",  "type": "police",     "name": "Guanacaste Police HQ",         "lat": 10.00, "lng": -85.43, "phone": "2666-0150", "units": 16 },
+    { "id": "es-9",  "type": "police",     "name": "Tourist Police Manuel Antonio", "lat": 9.39, "lng": -84.14, "phone": "800-8726927", "units": 6 },
+    { "id": "es-10", "type": "rescue",     "name": "Bomberos La Fortuna",          "lat": 10.46, "lng": -84.70, "phone": "118", "units": 3 },
+    { "id": "es-11", "type": "rescue",     "name": "Bomberos San José Central",    "lat": 9.93,  "lng": -84.08, "phone": "118", "units": 12 },
+    { "id": "es-12", "type": "assistance", "name": "ICT Tourist Assistance SJO",   "lat": 9.93,  "lng": -84.08, "phone": "1192", "agents": 15 },
+    { "id": "es-13", "type": "assistance", "name": "ICT Tourist Assistance Jacó",  "lat": 9.62,  "lng": -84.63, "phone": "1192", "agents": 6 },
+    { "id": "es-14", "type": "shelter",    "name": "Emergency Shelter Limón",      "lat": 9.99,  "lng": -83.04, "phone": "800-0326", "capacity": 800 },
+    { "id": "es-15", "type": "shelter",    "name": "Emergency Shelter Liberia",    "lat": 10.00, "lng": -85.43, "phone": "800-0326", "capacity": 600 }
+  ]
+}

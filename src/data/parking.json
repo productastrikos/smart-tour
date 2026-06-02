@@ -1,0 +1,15 @@
+{
+  "lots": [
+    { "id": "pk-1",  "name": "Manuel Antonio NP", "shortName": "MA Park",      "lat": 9.40,  "lng": -84.13, "capacity": 160,  "occupied": 146, "type": "national_park", "event": "Beach Festival nearby" },
+    { "id": "pk-2",  "name": "Jacó Beach Main",    "shortName": "Jacó Beach",   "lat": 9.63,  "lng": -84.62, "capacity": 600,  "occupied": 567, "type": "beach",         "event": "Music Festival active" },
+    { "id": "pk-3",  "name": "SJO Convention",     "shortName": "Convention",   "lat": 9.92,  "lng": -84.09, "capacity": 400,  "occupied": 380, "type": "downtown",      "event": "Tech Conference" },
+    { "id": "pk-4",  "name": "Tamarindo Surf",      "shortName": "Tamarindo",    "lat": 10.31, "lng": -85.84, "capacity": 500,  "occupied": 423, "type": "beach",         "event": "Surf Championship" },
+    { "id": "pk-5",  "name": "San José Downtown",   "shortName": "SJO Downtown", "lat": 9.93,  "lng": -84.07, "capacity": 2400, "occupied": 1980,"type": "downtown",      "event": null },
+    { "id": "pk-6",  "name": "SJO Airport P1",      "shortName": "SJO Airport",  "lat": 9.98,  "lng": -84.20, "capacity": 2000, "occupied": 1240,"type": "airport",       "event": null },
+    { "id": "pk-7",  "name": "Arenal NP Gate",      "shortName": "Arenal NP",    "lat": 10.45, "lng": -84.71, "capacity": 200,  "occupied": 134, "type": "national_park", "event": null },
+    { "id": "pk-8",  "name": "LIR Airport",         "shortName": "LIR Airport",  "lat": 10.59, "lng": -85.55, "capacity": 500,  "occupied": 342, "type": "airport",       "event": null },
+    { "id": "pk-9",  "name": "Monteverde Reserve",  "shortName": "Monteverde",   "lat": 10.30, "lng": -84.83, "capacity": 120,  "occupied": 56,  "type": "reserve",       "event": null },
+    { "id": "pk-10", "name": "Puntarenas Ferry",    "shortName": "Puntarenas",   "lat": 9.96,  "lng": -84.84, "capacity": 150,  "occupied": 78,  "type": "ferry",         "event": null },
+    { "id": "pk-11", "name": "Limón Port",          "shortName": "Limón Port",   "lat": 9.98,  "lng": -83.04, "capacity": 300,  "occupied": 187, "type": "port",          "event": "Cruise arrival" }
+  ]
+}

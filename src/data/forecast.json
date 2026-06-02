@@ -1,0 +1,27 @@
+{
+  "monthly": [
+    { "month": "Jun 2026", "actual": 18245, "forecast": 18800, "optimistic": 21000, "conservative": 16500 },
+    { "month": "Jul 2026", "actual": null, "forecast": 22400, "optimistic": 25200, "conservative": 19800 },
+    { "month": "Aug 2026", "actual": null, "forecast": 23100, "optimistic": 26000, "conservative": 20400 },
+    { "month": "Sep 2026", "actual": null, "forecast": 19800, "optimistic": 22500, "conservative": 17200 },
+    { "month": "Oct 2026", "actual": null, "forecast": 20400, "optimistic": 23200, "conservative": 17900 },
+    { "month": "Nov 2026", "actual": null, "forecast": 24800, "optimistic": 28000, "conservative": 21600 },
+    { "month": "Dec 2026", "actual": null, "forecast": 28500, "optimistic": 32000, "conservative": 25000 }
+  ],
+  "revenue": [
+    { "month": "Jun 2026", "actual": 3250000, "forecast": 3350000 },
+    { "month": "Jul 2026", "actual": null, "forecast": 4100000 },
+    { "month": "Aug 2026", "actual": null, "forecast": 4280000 },
+    { "month": "Sep 2026", "actual": null, "forecast": 3650000 },
+    { "month": "Oct 2026", "actual": null, "forecast": 3780000 },
+    { "month": "Nov 2026", "actual": null, "forecast": 4600000 },
+    { "month": "Dec 2026", "actual": null, "forecast": 5200000 }
+  ],
+  "timeTravel": {
+    "2024": { "visitors": 14800, "revenue": 2680000, "occupancy": 71, "sustainability": 82 },
+    "2025": { "visitors": 16900, "revenue": 2980000, "occupancy": 75, "sustainability": 85 },
+    "2026": { "visitors": 18245, "revenue": 3250000, "occupancy": 78, "sustainability": 87 },
+    "2027": { "visitors": 22400, "revenue": 4100000, "occupancy": 83, "sustainability": 90 },
+    "2028": { "visitors": 26800, "revenue": 4950000, "occupancy": 86, "sustainability": 92 }
+  }
+}

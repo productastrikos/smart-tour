@@ -1,0 +1,134 @@
+{
+  "routes": [
+    {
+      "id": "bus-1",
+      "name": "SJO → Jacó Express",
+      "from": "San José Bus Terminal",
+      "to": "Jacó Beach",
+      "color": "#F97316",
+      "type": "regional",
+      "frequency": 30,
+      "occupancy": 0.95,
+      "status": "surge",
+      "stops": [
+        { "name": "San José Terminal", "lat": 9.94, "lng": -84.07 },
+        { "name": "Ciudad Colón", "lat": 9.90, "lng": -84.26 },
+        { "name": "Orotina", "lat": 9.91, "lng": -84.52 },
+        { "name": "Jacó Beach", "lat": 9.62, "lng": -84.63 }
+      ]
+    },
+    {
+      "id": "bus-2",
+      "name": "SJO → Arenal Shuttle",
+      "from": "San José TBQ",
+      "to": "La Fortuna, Arenal",
+      "color": "#3B82F6",
+      "type": "shuttle",
+      "frequency": 60,
+      "occupancy": 0.72,
+      "status": "normal",
+      "stops": [
+        { "name": "TBQ Airport", "lat": 9.97, "lng": -84.13 },
+        { "name": "Ciudad Quesada", "lat": 10.33, "lng": -84.43 },
+        { "name": "La Fortuna", "lat": 10.46, "lng": -84.70 }
+      ]
+    },
+    {
+      "id": "bus-3",
+      "name": "SJO → Manuel Antonio",
+      "from": "San José Bus Terminal",
+      "to": "Quepos / Manuel Antonio",
+      "color": "#10B981",
+      "type": "regional",
+      "frequency": 90,
+      "occupancy": 0.88,
+      "status": "busy",
+      "stops": [
+        { "name": "San José Terminal", "lat": 9.94, "lng": -84.07 },
+        { "name": "Jacó", "lat": 9.62, "lng": -84.63 },
+        { "name": "Quepos", "lat": 9.44, "lng": -84.16 },
+        { "name": "Manuel Antonio", "lat": 9.39, "lng": -84.14 }
+      ]
+    },
+    {
+      "id": "bus-4",
+      "name": "LIR → Tamarindo",
+      "from": "Liberia Airport",
+      "to": "Tamarindo Beach",
+      "color": "#8B5CF6",
+      "type": "airport",
+      "frequency": 45,
+      "occupancy": 0.91,
+      "status": "surge",
+      "stops": [
+        { "name": "Liberia Airport", "lat": 10.59, "lng": -85.54 },
+        { "name": "Liberia Center", "lat": 10.00, "lng": -85.43 },
+        { "name": "Santa Cruz", "lat": 10.27, "lng": -85.58 },
+        { "name": "Tamarindo", "lat": 10.30, "lng": -85.84 }
+      ]
+    },
+    {
+      "id": "bus-5",
+      "name": "SJO → Monteverde",
+      "from": "San José Bus Terminal",
+      "to": "Monteverde Cloud Forest",
+      "color": "#06B6D4",
+      "type": "shuttle",
+      "frequency": 120,
+      "occupancy": 0.65,
+      "status": "normal",
+      "stops": [
+        { "name": "San José Terminal", "lat": 9.94, "lng": -84.07 },
+        { "name": "Puntarenas", "lat": 9.97, "lng": -84.83 },
+        { "name": "Monteverde", "lat": 10.30, "lng": -84.82 }
+      ]
+    },
+    {
+      "id": "bus-6",
+      "name": "SJO → Puerto Limón",
+      "from": "San José Terminal Caribe",
+      "to": "Puerto Limón",
+      "color": "#EAB308",
+      "type": "regional",
+      "frequency": 60,
+      "occupancy": 0.78,
+      "status": "busy",
+      "stops": [
+        { "name": "San José Terminal", "lat": 9.94, "lng": -84.07 },
+        { "name": "Guápiles", "lat": 10.22, "lng": -83.78 },
+        { "name": "Puerto Limón", "lat": 9.99, "lng": -83.03 }
+      ]
+    },
+    {
+      "id": "bus-7",
+      "name": "SJO → Tortuguero",
+      "from": "San José",
+      "to": "Tortuguero NP",
+      "color": "#16A34A",
+      "type": "shuttle",
+      "frequency": 240,
+      "occupancy": 0.55,
+      "status": "normal",
+      "stops": [
+        { "name": "San José", "lat": 9.93, "lng": -84.08 },
+        { "name": "Sarapiquí", "lat": 10.45, "lng": -83.97 },
+        { "name": "Tortuguero Dock", "lat": 10.54, "lng": -83.51 }
+      ]
+    },
+    {
+      "id": "bus-8",
+      "name": "SJO → Puntarenas Ferry",
+      "from": "San José Bus Terminal",
+      "to": "Puntarenas Ferry Terminal",
+      "color": "#6B7280",
+      "type": "regional",
+      "frequency": 30,
+      "occupancy": 0.62,
+      "status": "normal",
+      "stops": [
+        { "name": "San José Terminal", "lat": 9.94, "lng": -84.07 },
+        { "name": "Puntarenas", "lat": 9.97, "lng": -84.83 }
+      ]
+    }
+  ]
+}

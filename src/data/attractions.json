@@ -1,0 +1,100 @@
+{
+  "attractions": [
+    {
+      "id": "att1",
+      "name": "Manuel Antonio National Park",
+      "type": "national_park",
+      "lat": 9.39,
+      "lng": -84.14,
+      "currentVisitors": 1850,
+      "maxCapacity": 1950,
+      "utilization": 94.9,
+      "rating": 4.9,
+      "region": "Pacific Coast"
+    },
+    {
+      "id": "att2",
+      "name": "Arenal Volcano",
+      "type": "volcano",
+      "lat": 10.46,
+      "lng": -84.70,
+      "currentVisitors": 2400,
+      "maxCapacity": 3500,
+      "utilization": 68.6,
+      "rating": 4.8,
+      "region": "North"
+    },
+    {
+      "id": "att3",
+      "name": "Monteverde Cloud Forest",
+      "type": "cloud_forest",
+      "lat": 10.30,
+      "lng": -84.82,
+      "currentVisitors": 1200,
+      "maxCapacity": 1500,
+      "utilization": 80.0,
+      "rating": 4.7,
+      "region": "Central Mountain"
+    },
+    {
+      "id": "att4",
+      "name": "Corcovado National Park",
+      "type": "national_park",
+      "lat": 8.54,
+      "lng": -83.55,
+      "currentVisitors": 320,
+      "maxCapacity": 600,
+      "utilization": 53.3,
+      "rating": 4.9,
+      "region": "Osa Peninsula"
+    },
+    {
+      "id": "att5",
+      "name": "Tortuguero National Park",
+      "type": "national_park",
+      "lat": 10.54,
+      "lng": -83.50,
+      "currentVisitors": 480,
+      "maxCapacity": 800,
+      "utilization": 60.0,
+      "rating": 4.8,
+      "region": "Caribbean"
+    },
+    {
+      "id": "att6",
+      "name": "Poás Volcano",
+      "type": "volcano",
+      "lat": 10.20,
+      "lng": -84.23,
+      "currentVisitors": 890,
+      "maxCapacity": 1200,
+      "utilization": 74.2,
+      "rating": 4.6,
+      "region": "Central Valley"
+    },
+    {
+      "id": "att7",
+      "name": "Tamarindo Beach",
+      "type": "beach",
+      "lat": 10.30,
+      "lng": -85.84,
+      "currentVisitors": 3200,
+      "maxCapacity": 5000,
+      "utilization": 64.0,
+      "rating": 4.5,
+      "region": "Guanacaste"
+    },
+    {
+      "id": "att8",
+      "name": "Jacó Beach",
+      "type": "beach",
+      "lat": 9.62,
+      "lng": -84.63,
+      "currentVisitors": 2800,
+      "maxCapacity": 4500,
+      "utilization": 62.2,
+      "rating": 4.3,
+      "region": "Pacific Coast"
+    }
+  ]
+}

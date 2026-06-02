@@ -1,0 +1,207 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: "Inter", "Roboto", "Helvetica", "Arial", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Glassmorphism ─────────────────────────────────── */
+.glass-dark {
+  background: rgba(10, 14, 26, 0.82);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(0, 168, 107, 0.18);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+.glass-panel {
+  background: rgba(13, 17, 23, 0.88);
+  backdrop-filter: blur(20px) saturate(200%);
+  -webkit-backdrop-filter: blur(20px) saturate(200%);
+  border: 1px solid rgba(0, 168, 107, 0.22);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0,168,107,0.08), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+/* ─── Animated tourist flow lines ───────────────────── */
+.leaflet-overlay-pane .flow-line-green {
+  stroke: #00A86B;
+  stroke-dasharray: 12 18;
+  animation: dashFlowGreen 2.2s linear infinite;
+}
+.leaflet-overlay-pane .flow-line-blue {
+  stroke: #3B82F6;
+  stroke-dasharray: 10 16;
+  animation: dashFlowBlue 1.8s linear infinite;
+}
+.leaflet-overlay-pane .flow-line-amber {
+  stroke: #F59E0B;
+  stroke-dasharray: 8 14;
+  animation: dashFlowAmber 2.5s linear infinite;
+}
+@keyframes dashFlowGreen  { to { stroke-dashoffset: -30; } }
+@keyframes dashFlowBlue   { to { stroke-dashoffset: -26; } }
+@keyframes dashFlowAmber  { to { stroke-dashoffset: -22; } }
+
+/* ─── Capacity rings ─────────────────────────────────── */
+.leaflet-overlay-pane .capacity-ring-green {
+  stroke: #22C55E;
+  animation: capacityPulse 3s ease-in-out infinite;
+}
+.leaflet-overlay-pane .capacity-ring-amber {
+  stroke: #F97316;
+  animation: capacityPulse 2s ease-in-out infinite;
+}
+.leaflet-overlay-pane .capacity-ring-red {
+  stroke: #EF4444;
+  animation: capacityPulse 1.5s ease-in-out infinite;
+}
+@keyframes capacityPulse {
+  0%, 100% { stroke-opacity: 0.7; }
+  50% { stroke-opacity: 0.2; }
+}
+
+/* ─── Alert pulse ────────────────────────────────────── */
+.leaflet-overlay-pane .alert-pulse-critical {
+  animation: alertPulseCritical 1.2s ease-in-out infinite;
+}
+.leaflet-overlay-pane .alert-pulse-high {
+  animation: alertPulseHigh 1.8s ease-in-out infinite;
+}
+@keyframes alertPulseCritical {
+  0%, 100% { fill-opacity: 0.9; r: 10; }
+  50% { fill-opacity: 0.5; r: 14; }
+}
+@keyframes alertPulseHigh {
+  0%, 100% { fill-opacity: 0.85; }
+  50% { fill-opacity: 0.4; }
+}
+
+/* ─── Pulsing DivIcon markers ────────────────────────── */
+.pulsing-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+.pulse-ring-outer {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  animation: pulseExpand 2s ease-out infinite;
+}
+.pulse-ring-inner {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  animation: pulseExpand 2s ease-out infinite 0.6s;
+}
+@keyframes pulseExpand {
+  0%   { width: 12px; height: 12px; opacity: 0.9; }
+  100% { width: 40px; height: 40px; opacity: 0; }
+}
+
+/* ─── Breathing glow clusters ────────────────────────── */
+.leaflet-overlay-pane .glow-cluster {
+  animation: breatheGlow 4s ease-in-out infinite;
+}
+@keyframes breatheGlow {
+  0%, 100% { fill-opacity: 0.12; }
+  50% { fill-opacity: 0.28; }
+}
+
+/* ─── Number counter animation ───────────────────────── */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.count-animate { animation: countUp 0.6s ease-out both; }
+
+/* ─── Slide-in panel ─────────────────────────────────── */
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.slide-in-right { animation: slideInRight 0.28s ease-out both; }
+.slide-in-left  { animation: slideInLeft  0.28s ease-out both; }
+.slide-in-up    { animation: slideInUp    0.28s ease-out both; }
+
+/* ─── Live pulse dot ─────────────────────────────────── */
+@keyframes livePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0,168,107,0.7); }
+  70% { box-shadow: 0 0 0 6px rgba(0,168,107,0); }
+}
+.live-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #00A86B;
+  animation: livePulse 2s infinite;
+}
+
+/* ─── Leaflet overrides ──────────────────────────────── */
+.leaflet-container {
+  font-family: "Inter", "Roboto", sans-serif !important;
+  background: #0A0E1A !important;
+}
+.leaflet-popup-content-wrapper {
+  background: rgba(13,17,23,0.95) !important;
+  color: #E5E7EB !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(0,168,107,0.25) !important;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.6) !important;
+}
+.leaflet-popup-tip {
+  background: rgba(13,17,23,0.95) !important;
+}
+.leaflet-tooltip {
+  background: rgba(13,17,23,0.9) !important;
+  color: #E5E7EB !important;
+  border: 1px solid rgba(0,168,107,0.3) !important;
+  border-radius: 6px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4) !important;
+}
+.leaflet-control-zoom {
+  border: 1px solid rgba(0,168,107,0.3) !important;
+  box-shadow: none !important;
+}
+.leaflet-control-zoom a {
+  background: rgba(13,17,23,0.9) !important;
+  color: #9CA3AF !important;
+  border-bottom: 1px solid rgba(255,255,255,0.06) !important;
+}
+.leaflet-control-zoom a:hover {
+  background: rgba(0,168,107,0.2) !important;
+  color: #00A86B !important;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────── */
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,168,107,0.25); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,168,107,0.5); }
+
+canvas { border-radius: 4px; }

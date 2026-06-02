@@ -1,0 +1,9 @@
+{
+  "alerts": [
+    { "id": "wa-1", "type": "rain",      "severity": "warning", "region": "Caribbean Coast",    "lat": 9.99,  "lng": -83.03, "message": "Heavy rainfall expected 18:00–22:00. Route 32 and 36 may experience reduced visibility.", "validUntil": "2026-06-02T22:00:00", "affectedArea": 80000 },
+    { "id": "wa-2", "type": "storm",     "severity": "watch",   "region": "Pacific South",      "lat": 9.25,  "lng": -83.90, "message": "Tropical disturbance developing offshore. Coastal areas and Manuel Antonio should monitor conditions.", "validUntil": "2026-06-03T06:00:00", "affectedArea": 120000 },
+    { "id": "wa-3", "type": "wind",      "severity": "advisory","region": "Guanacaste",         "lat": 10.30, "lng": -85.60, "message": "Strong trade winds 45–55 km/h. Surf conditions excellent but rip currents elevated.", "validUntil": "2026-06-02T20:00:00", "affectedArea": 60000 },
+    { "id": "wa-4", "type": "flood_risk","severity": "watch",   "region": "Northern Caribbean", "lat": 10.35, "lng": -83.40, "message": "Saturation levels high in Sarapiquí and Tortuguero basins. Flash flood watch in effect.", "validUntil": "2026-06-03T12:00:00", "affectedArea": 90000 },
+    { "id": "wa-5", "type": "heat",      "severity": "advisory","region": "Guanacaste Central", "lat": 10.00, "lng": -85.43, "message": "Heat index 38–42°C. Outdoor event organizers advised to provide hydration stations.", "validUntil": "2026-06-02T18:00:00", "affectedArea": 50000 }
+  ]
+}

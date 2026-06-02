@@ -1,0 +1,20 @@
+{
+  "visitorsToday": 18245,
+  "activeVisitors": 32654,
+  "revenue": 3250000,
+  "hotelOccupancy": 78,
+  "sustainabilityScore": 87,
+  "safetyIndex": 92,
+  "incidents": 7,
+  "forecastVisitors": 24800,
+  "trend": {
+    "visitorsToday": 5.2,
+    "activeVisitors": 3.1,
+    "revenue": 8.4,
+    "hotelOccupancy": -1.2,
+    "sustainabilityScore": 2.3,
+    "safetyIndex": 0.5,
+    "incidents": -30.0,
+    "forecastVisitors": 12.6
+  }
+}
