@@ -1,7 +1,7 @@
-import React from 'react';
 import { Box, Typography, IconButton } from '@mui/material';
-import { MdClose, MdPeople, MdAttachMoney, MdHotel, MdEco, MdWarning } from 'react-icons/md';
+import { MdClose, MdPeople, MdAttachMoney, MdHotel, MdEco, MdWarning, MdStar, MdCheckCircle, MdError, MdInfo } from 'react-icons/md';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import type { Attraction } from '../../types';
 import { formatNumber } from '../../utils/formatters';
 
@@ -21,17 +21,18 @@ const regionData: Record<string, { revenue: string; hotels: number; incidents: n
 };
 
 export default function ContextualPanel({ attraction, onClose }: Props) {
+  const { t } = useTranslation();
   if (!attraction) return null;
 
   const rd = regionData[attraction.region] ?? regionData['Pacific Coast'];
   const utilColor = attraction.utilization > 90 ? '#EF4444' : attraction.utilization > 70 ? '#F97316' : '#22C55E';
 
   const stats = [
-    { icon: <MdPeople size={12} />, label: 'Visitors', value: `${formatNumber(attraction.currentVisitors)} / ${formatNumber(attraction.maxCapacity)}`, color: '#00A86B' },
-    { icon: <MdAttachMoney size={12} />, label: 'Revenue Today', value: rd.revenue, color: '#F59E0B' },
-    { icon: <MdHotel size={12} />, label: 'Hotels', value: `${rd.hotels} nearby`, color: '#8B5CF6' },
-    { icon: <MdEco size={12} />, label: 'Eco Score', value: `${rd.ecoScore}/100`, color: '#10B981' },
-    { icon: <MdWarning size={12} />, label: 'Incidents', value: `${rd.incidents} active`, color: rd.incidents > 1 ? '#F97316' : '#22C55E' },
+    { icon: <MdPeople size={12} />, label: t('visitor.title', 'Visitors'), value: `${formatNumber(attraction.currentVisitors)} / ${formatNumber(attraction.maxCapacity)}`, color: '#00A86B' },
+    { icon: <MdAttachMoney size={12} />, label: t('analytics.revenue', 'Revenue Today'), value: rd.revenue, color: '#F59E0B' },
+    { icon: <MdHotel size={12} />, label: t('transport.arrivals', 'Hotels'), value: `${rd.hotels}`, color: '#8B5CF6' },
+    { icon: <MdEco size={12} />, label: t('sustainability.ecoScore', 'Eco Score'), value: `${rd.ecoScore}/100`, color: '#10B981' },
+    { icon: <MdWarning size={12} />, label: t('alerts.title', 'Incidents'), value: `${rd.incidents}`, color: rd.incidents > 1 ? '#F97316' : '#22C55E' },
   ];
 
   return (
@@ -49,7 +50,9 @@ export default function ContextualPanel({ attraction, onClose }: Props) {
             <Typography sx={{ fontSize: 12, fontWeight: 800, color: '#F59E0B', lineHeight: 1.2 }}>
               {attraction.name}
             </Typography>
-            <Typography sx={{ fontSize: 9, color: '#6B7280', mt: 0.25 }}>{attraction.region} · ⭐ {attraction.rating}</Typography>
+            <Typography sx={{ fontSize: 9, color: '#6B7280', mt: 0.25, display: 'flex', alignItems: 'center', gap: 0.4 }}>
+              {attraction.region} · <MdStar size={11} color="#F59E0B" /> {attraction.rating}
+            </Typography>
           </Box>
           <IconButton size="small" onClick={onClose} sx={{ p: 0.25, color: '#6B7280', mt: -0.25 }}>
             <MdClose size={13} />
@@ -59,7 +62,7 @@ export default function ContextualPanel({ attraction, onClose }: Props) {
         {/* Capacity gauge */}
         <Box sx={{ px: 1.5, pt: 1, pb: 0.5 }}>
           <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.4 }}>
-            <Typography sx={{ fontSize: 9, color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: 0.5 }}>Capacity</Typography>
+            <Typography sx={{ fontSize: 9, color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: 0.5 }}>{t('contextual.capacity')}</Typography>
             <Typography sx={{ fontSize: 9, fontWeight: 800, color: utilColor }}>{attraction.utilization.toFixed(0)}%</Typography>
           </Box>
           <Box sx={{ height: 5, borderRadius: 3, bgcolor: 'rgba(255,255,255,0.07)', overflow: 'hidden' }}>
@@ -71,7 +74,13 @@ export default function ContextualPanel({ attraction, onClose }: Props) {
             />
           </Box>
           <Typography sx={{ fontSize: 9, color: utilColor, mt: 0.3, fontWeight: 600 }}>
-            {attraction.utilization > 90 ? '🔴 Full — redirect advised' : attraction.utilization > 70 ? '🟡 Busy — monitor closely' : '🟢 Open — normal operations'}
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+              {attraction.utilization > 90
+                ? <><MdError size={11} /> {t('contextual.full')}</>
+                : attraction.utilization > 70
+                ? <><MdInfo size={11} /> {t('contextual.busy')}</>
+                : <><MdCheckCircle size={11} /> {t('contextual.open')}</>}
+            </Box>
           </Typography>
         </Box>
 

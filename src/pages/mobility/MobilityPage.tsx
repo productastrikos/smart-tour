@@ -1,12 +1,15 @@
-import React, { useState, useMemo } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useAutoTranslate } from '../../hooks/useAutoTranslate';
 import {
   Box, Paper, Typography, Stack, Chip, Divider, LinearProgress,
   Tab, Tabs,
 } from '@mui/material';
 import {
   MdDirectionsBus, MdFlight, MdLocalParking, MdWarning, MdEvent,
-  MdCamera, MdDirectionsBoat, MdSpeed,
+  MdCamera, MdDirectionsBoat, MdSpeed, MdLocationOn, MdElectricBolt,
+  MdLandslide, MdWater, MdConstruction,
+  MdCrisisAlert, MdReportProblem, MdNotificationsActive,
 } from 'react-icons/md';
 import { FaRoute, FaVideo } from 'react-icons/fa';
 import { motion } from 'framer-motion';
@@ -51,6 +54,12 @@ function congestionBg(pct: number) {
   if (pct < 80) return { bg: 'rgba(249,115,22,0.12)', text: '#F97316', label: 'Heavy'     };
   return              { bg: 'rgba(239,68,68,0.12)',   text: '#EF4444', label: 'Severe'    };
 }
+/** Auto-translating Typography — safe to use inside .map() */
+function AutoText({ text, variant, sx }: { text: string; variant?: 'caption' | 'body1' | 'body2'; sx?: object }) {
+  const translated = useAutoTranslate(text);
+  return <Typography variant={variant} sx={sx}>{translated}</Typography>;
+}
+
 function parkingBg(pct: number) {
   if (pct < 70) return '#22C55E';
   if (pct < 90) return '#EAB308';
@@ -156,7 +165,7 @@ function TrafficTab({ horizon }: { horizon: Horizon }) {
               <Box sx={{ width: 6, height: 6, borderRadius: '50%', bgcolor: c.text, flexShrink: 0 }} />
               <Box sx={{ flex: 1 }}>
                 <Typography variant="caption" sx={{ fontSize: 10, fontWeight: 600 }} noWrap>{seg.name}</Typography>
-                {seg.cause && <Typography variant="caption" sx={{ fontSize: 9, color: c.text, display: 'block' }}>→ {seg.cause}</Typography>}
+                {seg.cause && <AutoText text={`→ ${seg.cause}`} variant="caption" sx={{ fontSize: 9, color: c.text, display: 'block' }} />}
               </Box>
               <Box sx={{ textAlign: 'right', flexShrink: 0 }}>
                 <Chip label={`${Math.round(seg.congestion*100)}%`} size="small" sx={{ height: 16, fontSize: 8, fontWeight: 800, bgcolor: c.bg, color: c.text }} />
@@ -176,17 +185,17 @@ function TrafficTab({ horizon }: { horizon: Horizon }) {
           </Typography>
         </Box>
         {[
-          { icon: '🌋', title: 'Landslide – Route 32', severity: 'Severe', clear: '18:00', type: 'Road Closure' },
-          { icon: '🌊', title: 'Flooding – Pacific Coast', severity: 'Moderate', clear: '20:30', type: 'Road Closure' },
-          { icon: '🚧', title: 'Road work – Route 1', severity: 'Minor', clear: '17:00', type: 'Lane Closure' },
+          { icon: <MdLandslide size={16} color="#EF4444" />, titleKey: 'Landslide – Route 32', severityKey: 'mobilityOps.severe', sevColor: '#EF4444', sevBg: 'rgba(239,68,68,0.15)', clear: '18:00', typeKey: 'mobilityOps.roadClosure' },
+          { icon: <MdWater size={16} color="#F97316" />, titleKey: 'Flooding – Pacific Coast', severityKey: 'mobilityOps.moderate', sevColor: '#F97316', sevBg: 'rgba(249,115,22,0.15)', clear: '20:30', typeKey: 'mobilityOps.roadClosure' },
+          { icon: <MdConstruction size={16} color="#EAB308" />, titleKey: 'Road work – Route 1', severityKey: 'mobilityOps.minor', sevColor: '#EAB308', sevBg: 'rgba(234,179,8,0.15)', clear: '17:00', typeKey: 'mobilityOps.laneClosure' },
         ].map((inc) => (
-          <Box key={inc.title} sx={{ py: 0.6, borderBottom: '1px solid rgba(255,255,255,0.04)', display: 'flex', gap: 0.75, alignItems: 'flex-start' }}>
-            <Typography sx={{ fontSize: 14 }}>{inc.icon}</Typography>
+          <Box key={inc.titleKey} sx={{ py: 0.6, borderBottom: '1px solid rgba(255,255,255,0.04)', display: 'flex', gap: 0.75, alignItems: 'flex-start' }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', mt: 0.1 }}>{inc.icon}</Box>
             <Box sx={{ flex: 1 }}>
-              <Typography variant="caption" sx={{ fontSize: 10, fontWeight: 700, display: 'block' }}>{inc.title}</Typography>
-              <Typography variant="caption" sx={{ fontSize: 9, color: 'text.secondary' }}>{inc.type} · Clears {inc.clear}</Typography>
+              <AutoText text={inc.titleKey} variant="caption" sx={{ fontSize: 10, fontWeight: 700, display: 'block' }} />
+              <Typography variant="caption" sx={{ fontSize: 9, color: 'text.secondary' }}>{t(inc.typeKey)} · {t('mobilityOps.clears')} {inc.clear}</Typography>
             </Box>
-            <Chip label={inc.severity} size="small" sx={{ height: 14, fontSize: 8, fontWeight: 700, bgcolor: inc.severity === 'Severe' ? 'rgba(239,68,68,0.15)' : inc.severity === 'Moderate' ? 'rgba(249,115,22,0.15)' : 'rgba(234,179,8,0.15)', color: inc.severity === 'Severe' ? '#EF4444' : inc.severity === 'Moderate' ? '#F97316' : '#EAB308' }} />
+            <Chip label={t(inc.severityKey)} size="small" sx={{ height: 14, fontSize: 8, fontWeight: 700, bgcolor: inc.sevBg, color: inc.sevColor }} />
           </Box>
         ))}
       </Paper>
@@ -211,7 +220,7 @@ function EventsTab() {
               <Typography variant="caption" sx={{ fontWeight: 700, fontSize: 11 }}>{evt.name}</Typography>
               <Chip label={evt.impact.toUpperCase()} size="small" sx={{ height: 14, fontSize: 8, fontWeight: 800, bgcolor: `${impactColor(evt.impact)}20`, color: impactColor(evt.impact) }} />
             </Box>
-            <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 9, display: 'block' }}>📍 {evt.location}</Typography>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.4 }}><MdLocationOn size={10} color="#6B7280" /><Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 9 }}>{evt.location}</Typography></Box>
             <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 0.5, mt: 0.5 }}>
               <Box sx={{ p: 0.5, borderRadius: 1, bgcolor: 'rgba(255,255,255,0.04)', textAlign: 'center' }}>
                 <Typography sx={{ fontWeight: 800, fontSize: 13, color: impactColor(evt.impact) }}>{(evt.expectedVisitors/1000).toFixed(1)}k</Typography>
@@ -228,7 +237,7 @@ function EventsTab() {
             </Box>
             <Box sx={{ mt: 0.5 }}>
               {evt.affectedRoads.slice(0,2).map(r => (
-                <Typography key={r} variant="caption" sx={{ fontSize: 9, color: '#EF4444', display: 'block' }}>⚠ {r}</Typography>
+                <Box key={r} sx={{ display: 'flex', alignItems: 'center', gap: 0.4 }}><MdWarning size={9} color="#EF4444" /><Typography variant="caption" sx={{ fontSize: 9, color: '#EF4444' }}>{r}</Typography></Box>
               ))}
             </Box>
           </Box>
@@ -361,7 +370,7 @@ function ParkingTab({ horizon }: { horizon: Horizon }) {
               <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.3 }}>
                 <Box>
                   <Typography variant="caption" sx={{ fontSize: 10, fontWeight: 600 }}>{lot.name}</Typography>
-                  {lot.event && <Typography variant="caption" sx={{ fontSize: 8, color: '#F97316', display: 'block' }}>⚡ {lot.event}</Typography>}
+                  {lot.event && <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.3 }}><MdElectricBolt size={9} color="#F97316" /><Typography variant="caption" sx={{ fontSize: 8, color: '#F97316' }}>{lot.event}</Typography></Box>}
                 </Box>
                 <Box sx={{ textAlign: 'right', flexShrink: 0 }}>
                   <Typography variant="caption" sx={{ fontSize: 10, fontWeight: 800, color }}>{pct}%</Typography>
@@ -386,28 +395,28 @@ function AlertsTab({ horizon }: { horizon: Horizon }) {
   const aiRecs = [
     {
       priority: 'critical',
-      icon: '🔴',
+      icon: <MdCrisisAlert size={14} color="#EF4444" />,
       title: 'Route 27 Congestion — Festival Traffic',
       reason: `Music Festival (8,500 visitors) active. ${horizon > 0 ? `+${horizon}min forecast: +${Math.round(horizon * 0.3)}% worse.` : 'Peak in 45 min.'}`,
       actions: ['Deploy 8 shuttle buses on Route 27', 'Open overflow parking at Jacó north', 'Activate tourist assistance at festival zone'],
     },
     {
       priority: 'high',
-      icon: '🟠',
+      icon: <MdReportProblem size={14} color="#F97316" />,
       title: 'Manuel Antonio Parking 91% — Near Capacity',
       reason: 'Beach festival expected. Park entrance at 95% capacity.',
       actions: ['Activate park-and-ride at Quepos', 'Reroute buses via coastal road'],
     },
     {
       priority: 'high',
-      icon: '🟠',
+      icon: <MdReportProblem size={14} color="#F97316" />,
       title: 'Tamarindo Transit Surge — Surf Championship',
       reason: '5,200 visitors. LIR-Tamarindo road 72% congested.',
       actions: ['Add 6 LIR airport buses', 'Open alternate route via Santa Cruz'],
     },
     {
       priority: 'medium',
-      icon: '🟡',
+      icon: <MdNotificationsActive size={14} color="#EAB308" />,
       title: 'Route 32 Closure — Caribbean Coast',
       reason: 'Landslide. Limón cruise ship visitors impacted.',
       actions: ['Divert via Route 10 (Turrialba)', 'Notify Limón operators'],
@@ -428,7 +437,7 @@ function AlertsTab({ horizon }: { horizon: Horizon }) {
           <motion.div key={i} initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.07 }}>
             <Paper elevation={0} sx={{ p: 1.2, borderRadius: 1.5, border: `1px solid ${c.border}`, bgcolor: c.bg }}>
               <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 0.75, mb: 0.5 }}>
-                <Typography sx={{ fontSize: 14 }}>{rec.icon}</Typography>
+                <Box sx={{ display: 'flex', alignItems: 'center', mt: 0.1 }}>{rec.icon}</Box>
                 <Typography variant="caption" sx={{ fontWeight: 800, fontSize: 11, color: c.text, flex: 1 }}>{rec.title}</Typography>
               </Box>
               <Typography variant="caption" sx={{ fontSize: 9, color: 'text.secondary', display: 'block', mb: 0.5 }}>{rec.reason}</Typography>
@@ -466,8 +475,8 @@ export default function MobilityPage() {
         <MdSpeed size={20} color="#3B82F6" />
         <Typography variant="h6" sx={{ fontWeight: 700 }}>{t('mobilityOps.title')}</Typography>
         <Chip label={`${t('mobilityOps.networkLabel')} ${congIdx}%`} size="small" sx={{ bgcolor: `${congIdx > 70 ? '#EF4444' : congIdx > 50 ? '#F97316' : '#22C55E'}20`, color: congIdx > 70 ? '#EF4444' : congIdx > 50 ? '#F97316' : '#22C55E', fontWeight: 700, fontSize: 10 }} />
-        <Chip label={`${HIGH_IMPACT_EVENTS.length} high-impact events`} size="small" sx={{ bgcolor: 'rgba(239,68,68,0.15)', color: '#EF4444', fontWeight: 700, fontSize: 10 }} />
-        <Chip label={`${mobilityD?.transport.roads.closures ?? 3} road closures`} size="small" sx={{ bgcolor: 'rgba(249,115,22,0.15)', color: '#F97316', fontWeight: 700, fontSize: 10 }} />
+        <Chip label={`${HIGH_IMPACT_EVENTS.length} ${t('mobilityOps.highImpactEvents')}`} size="small" sx={{ bgcolor: 'rgba(239,68,68,0.15)', color: '#EF4444', fontWeight: 700, fontSize: 10 }} />
+        <Chip label={`${mobilityD?.transport.roads.closures ?? 3} ${t('mobilityOps.roadClosures')}`} size="small" sx={{ bgcolor: 'rgba(249,115,22,0.15)', color: '#F97316', fontWeight: 700, fontSize: 10 }} />
       </Box>
 
       {/* ── Main body ───────────────────────────────────────────────────── */}
@@ -541,7 +550,7 @@ export default function MobilityPage() {
         bgcolor: 'rgba(10,14,26,0.6)', backdropFilter: 'blur(8px)',
       }}>
         <Typography variant="caption" sx={{ fontSize: 9, fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1, color: 'text.secondary', mr: 1.5 }}>
-          Prediction Horizon:
+          {t('mobilityOps.predictionHorizon')}
         </Typography>
         <Box sx={{ display: 'flex', gap: 0.5 }}>
           {HORIZONS.map(h => (
@@ -565,21 +574,22 @@ export default function MobilityPage() {
         <Box sx={{ ml: 'auto', display: 'flex', gap: 1.5, alignItems: 'center' }}>
           {horizon > 0 && HIGH_IMPACT_EVENTS.length > 0 && (
             <Chip
-              label={`⚡ Event impact projection +${horizon}min`}
+              label={`Event impact projection +${horizon}min`}
+              icon={<MdElectricBolt size={11} />}
               size="small"
               sx={{ fontSize: 9, height: 18, bgcolor: 'rgba(249,115,22,0.15)', color: '#F97316', fontWeight: 700 }}
             />
           )}
           <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
-            {[
-              { color: '#22C55E', label: 'Free Flow' },
-              { color: '#EAB308', label: 'Moderate' },
-              { color: '#F97316', label: 'Heavy' },
-              { color: '#EF4444', label: 'Severe' },
-            ].map(({ color, label }) => (
-              <Box key={label} sx={{ display: 'flex', alignItems: 'center', gap: 0.3 }}>
+            {([
+              { color: '#22C55E', key: 'mobilityOps.freeFlow' },
+              { color: '#EAB308', key: 'mobilityOps.moderate' },
+              { color: '#F97316', key: 'mobilityOps.heavy' },
+              { color: '#EF4444', key: 'mobilityOps.severe' },
+            ] as { color: string; key: string }[]).map(({ color, key }) => (
+              <Box key={key} sx={{ display: 'flex', alignItems: 'center', gap: 0.3 }}>
                 <Box sx={{ width: 8, height: 3, borderRadius: 1, bgcolor: color }} />
-                <Typography variant="caption" sx={{ fontSize: 8, color: 'text.secondary' }}>{label}</Typography>
+                <Typography variant="caption" sx={{ fontSize: 8, color: 'text.secondary' }}>{t(key)}</Typography>
               </Box>
             ))}
           </Box>

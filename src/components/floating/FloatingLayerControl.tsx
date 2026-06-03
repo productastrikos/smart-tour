@@ -1,18 +1,21 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Box, Typography, IconButton, Tooltip, Checkbox } from '@mui/material';
 import { FiLayers, FiX } from 'react-icons/fi';
+import {
+  MdThermostat, MdArrowForward, MdStar,
+  MdFlight, MdAir,
+} from 'react-icons/md';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { useMapStore } from '../../store/mapStore';
 import type { MapLayer, BaseMap } from '../../types';
 
-// labelKey references keys in map.* namespace of locale files
-const LAYERS: { key: MapLayer; labelKey: string; color: string; icon: string }[] = [
-  { key: 'touristDensity',  labelKey: 'map.touristDensity',  color: '#00A86B', icon: '🌡' },
-  { key: 'touristFlow',     labelKey: 'map.touristFlow',      color: '#3B82F6', icon: '→' },
-  { key: 'attractions',     labelKey: 'map.attractions',      color: '#F59E0B', icon: '⭐' },
-  { key: 'transportation',  labelKey: 'map.transportation',   color: '#8B5CF6', icon: '✈' },
-  { key: 'carbonFootprint', labelKey: 'map.carbonFootprint',  color: '#10B981', icon: '🌫' },
+const LAYERS: { key: MapLayer; labelKey: string; color: string; icon: React.ReactElement }[] = [
+  { key: 'touristDensity',  labelKey: 'map.touristDensity',  color: '#00A86B', icon: <MdThermostat size={12} /> },
+  { key: 'touristFlow',     labelKey: 'map.touristFlow',      color: '#3B82F6', icon: <MdArrowForward size={12} /> },
+  { key: 'attractions',     labelKey: 'map.attractions',      color: '#F59E0B', icon: <MdStar size={12} /> },
+  { key: 'transportation',  labelKey: 'map.transportation',   color: '#8B5CF6', icon: <MdFlight size={12} /> },
+  { key: 'carbonFootprint', labelKey: 'map.carbonFootprint',  color: '#10B981', icon: <MdAir size={12} /> },
 ];
 
 const BASE_MAPS: { key: BaseMap; labelKey: string }[] = [
@@ -108,7 +111,7 @@ export default function FloatingLayerControl() {
                         boxShadow: active ? `0 0 6px ${color}` : 'none',
                         transition: 'all 0.15s',
                       }} />
-                      <Typography sx={{ fontSize: 9, mr: 0.25 }}>{icon}</Typography>
+                      <Box sx={{ display: 'flex', color: active ? color : '#6B7280', mr: 0.25 }}>{icon}</Box>
                       <Typography sx={{ fontSize: 11, color: active ? '#E5E7EB' : '#6B7280', flex: 1, fontWeight: active ? 600 : 400 }}>
                         {label}
                       </Typography>

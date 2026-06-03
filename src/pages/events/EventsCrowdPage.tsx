@@ -1,9 +1,13 @@
-import React, { useState } from 'react';
+import { useState, type ReactElement } from 'react';
 import {
   Box, Paper, Typography, Chip, Stack, Divider,
   ToggleButtonGroup, ToggleButton,
 } from '@mui/material';
-import { MdEvent, MdDirectionsBus, MdLocalParking, MdAccessTime, MdPeople } from 'react-icons/md';
+import {
+  MdEvent, MdDirectionsBus, MdLocalParking, MdAccessTime, MdPeople,
+  MdMusicNote, MdSurfing, MdDirectionsBoat, MdWork,
+  MdCelebration, MdDirectionsRun, MdLocalFlorist, MdLocationOn,
+} from 'react-icons/md';
 import { FaRoute } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -28,12 +32,18 @@ function statusChip(status: string) {
   return                            { label: '○ ENDED',    bg: 'rgba(107,114,128,0.15)',text: '#6B7280' };
 }
 
-function eventEmoji(type: string): string {
-  const m: Record<string, string> = {
-    festival: '🎵', concert: '🎵', sports: '🏄', cruise: '🚢',
-    conference: '💼', parade: '🎉', marathon: '🏃', holiday: '🌺',
+function EventTypeIcon({ type, size = 18 }: { type: string; size?: number }) {
+  const icons = {
+    festival:   <MdMusicNote size={size} />,
+    concert:    <MdMusicNote size={size} />,
+    sports:     <MdSurfing size={size} />,
+    cruise:     <MdDirectionsBoat size={size} />,
+    conference: <MdWork size={size} />,
+    parade:     <MdCelebration size={size} />,
+    marathon:   <MdDirectionsRun size={size} />,
+    holiday:    <MdLocalFlorist size={size} />,
   };
-  return m[type] ?? '📍';
+  return <Box sx={{ display: 'flex', alignItems: 'center' }}>{(icons as Record<string, ReactElement>)[type] ?? <MdLocationOn size={size} />}</Box>;
 }
 
 function BarCompare({ label, current, expected, unit = '' }: { label: string; current: number; expected: number; unit?: string }) {
@@ -73,7 +83,7 @@ function EventCard({ event, selected, onSelect }: { event: TourismEvent; selecte
         }}
       >
         <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1 }}>
-          <Typography sx={{ fontSize: 18, lineHeight: 1.2 }}>{eventEmoji(event.type)}</Typography>
+          <EventTypeIcon type={event.type} size={18} />
           <Box sx={{ flex: 1, minWidth: 0 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, flexWrap: 'wrap' }}>
               <Typography variant="caption" sx={{ fontWeight: 700, fontSize: 12, color: 'text.primary' }} noWrap>
@@ -105,7 +115,7 @@ function ImpactPanel({ event }: { event: TourismEvent }) {
     <motion.div key={event.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
       <Paper elevation={0} sx={{ p: 1.5, borderRadius: 1.5, border: '1px solid rgba(249,115,22,0.2)', bgcolor: 'rgba(249,115,22,0.05)' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1 }}>
-          <Typography sx={{ fontSize: 18 }}>{eventEmoji(event.type)}</Typography>
+          <EventTypeIcon type={event.type} size={18} />
           <Box>
             <Typography variant="caption" sx={{ fontWeight: 800, fontSize: 12, display: 'block' }}>{event.name}</Typography>
             <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 10 }}>{t('events.impactSim')}</Typography>

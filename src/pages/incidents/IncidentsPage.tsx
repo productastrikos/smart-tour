@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
   Box, Paper, Typography, Stack, Chip,
   Table, TableBody, TableCell, TableContainer, TableHead, TableRow,
@@ -115,7 +115,7 @@ export default function IncidentsPage() {
                     >
                       <TableCell sx={{ py: 0.75, fontSize: 12 }}>
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                          <span>{alertTypeIcon(alert.type)}</span>
+                          <Box sx={{ display: 'flex', alignItems: 'center', color: severityColor(alert.severity) }}>{alertTypeIcon(alert.type, 14)}</Box>
                           <Typography variant="caption" noWrap sx={{ maxWidth: 80, fontSize: 11 }}>{alert.title}</Typography>
                         </Box>
                       </TableCell>

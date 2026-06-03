@@ -127,7 +127,6 @@ export interface CCTVCamera {
   lastUpdate: string;
   peopleCount: number;
   vehicleCount: number;
-  embedUrl?: string;
 }
 
 export interface BusRoute {

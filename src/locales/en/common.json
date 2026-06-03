@@ -232,7 +232,20 @@
     "roadsHit": "Roads Hit",
     "extraBuses": "Extra Buses",
     "everyMin": "every {{n}}m",
-    "networkLabel": "Network"
+    "networkLabel": "Network",
+    "minor": "Minor",
+    "roadClosure": "Road Closure",
+    "laneClosure": "Lane Closure",
+    "clears": "Clears",
+    "highImpactEvents": "high-impact events",
+    "roadClosures": "road closures",
+    "eventImpact": "Event impact projection +{{n}}min"
+  },
+  "contextual": {
+    "full": "Full — redirect advised",
+    "busy": "Busy — monitor closely",
+    "open": "Open — normal operations",
+    "capacity": "Capacity"
   },
   "common": {
     "loading": "Loading...",

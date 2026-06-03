@@ -176,7 +176,7 @@ export default function MapEngine({
       >
         {/* Pass style as-is — MapLibre accepts both string URLs and style objects */}
         {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-        <Map mapStyle={resolvedMapStyle as any} reuseMaps />
+        <Map mapStyle={resolvedMapStyle as any} reuseMaps attributionControl={false} />
       </DeckGL>
 
       {/* CSS grid / scanline overlay */}

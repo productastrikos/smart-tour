@@ -1,4 +1,3 @@
-import React from 'react';
 import { Box, Paper, Typography, Stack, Chip, ToggleButtonGroup, ToggleButton } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -87,7 +86,7 @@ export default function AlertPanel() {
                 }}
               >
                 <Stack direction="row" sx={{ alignItems: 'flex-start' }} spacing={1}>
-                  <Typography sx={{ fontSize: 18, lineHeight: 1 }}>{alertTypeIcon(alert.type)}</Typography>
+                  <Box sx={{ display: 'flex', alignItems: 'center', color: severityColor(alert.severity) }}>{alertTypeIcon(alert.type, 18)}</Box>
                   <Box sx={{ flex: 1, minWidth: 0 }}>
                     <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
                       <Typography variant="caption" sx={{ fontWeight: 700, fontSize: 12, lineHeight: 1.2 }}>

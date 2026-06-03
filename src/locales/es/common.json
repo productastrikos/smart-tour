@@ -232,7 +232,20 @@
     "roadsHit": "Vías Afectadas",
     "extraBuses": "Buses Extra",
     "everyMin": "cada {{n}}m",
-    "networkLabel": "Red"
+    "networkLabel": "Red",
+    "minor": "Menor",
+    "roadClosure": "Cierre Vial",
+    "laneClosure": "Cierre de Carril",
+    "clears": "Despeja",
+    "highImpactEvents": "eventos de alto impacto",
+    "roadClosures": "cierres viales",
+    "eventImpact": "Proyección de impacto +{{n}}min"
+  },
+  "contextual": {
+    "full": "Lleno — redirección recomendada",
+    "busy": "Ocupado — monitorear de cerca",
+    "open": "Abierto — operación normal",
+    "capacity": "Capacidad"
   },
   "common": {
     "loading": "Cargando...",
