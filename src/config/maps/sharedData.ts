@@ -1,4 +1,5 @@
 // All shared geographical constants used across map configs
+import realRoutes from '../../data/real_routes.json';
 
 export const AIRPORTS = [
   { coordinates: [-84.21, 9.99]  as [number,number], code: 'SJO', name: 'Juan Santamaría', flights: 42 },
@@ -33,45 +34,44 @@ export const TOURISM_ROUTES = [
   { from: [-85.54, 10.59] as [number,number], to: [-85.65, 9.98]  as [number,number], color: [0,200,107]    as [number,number,number], flow: 280 },
 ];
 
-// Expanded road network — 30 segments covering the full country
-export const ROAD_SEGMENTS = [
-  // Central valley / San José metro (high congestion)
-  { id: 'r1',  name: 'Route 27 (SJO – Jacó)',              path: [[-84.08,9.93],[-84.35,9.82],[-84.63,9.62]] as [number,number][], congestion: 0.72 },
-  { id: 'r2',  name: 'Route 1 (Pan-Am North)',              path: [[-84.08,9.93],[-84.40,10.20],[-84.70,10.50],[-85.07,10.40],[-85.43,10.00]] as [number,number][], congestion: 0.45 },
-  { id: 'r3',  name: 'Route 32 (SJO – Limón)',              path: [[-84.08,9.93],[-83.78,10.22],[-83.03,9.99]] as [number,number][], congestion: 0.88 },
-  { id: 'r4',  name: 'Route 34 (Pacific Coast S)',          path: [[-84.63,9.62],[-84.30,9.35],[-83.80,8.80]] as [number,number][], congestion: 0.30 },
-  { id: 'r5',  name: 'Route 1 (Pan-Am South)',              path: [[-84.08,9.93],[-83.92,9.86],[-83.50,9.20],[-83.18,8.63]] as [number,number][], congestion: 0.38 },
-  { id: 'r6',  name: 'Route 2 (Cerro de la Muerte)',        path: [[-83.92,9.86],[-83.70,9.50],[-83.50,9.10]] as [number,number][], congestion: 0.25 },
-  { id: 'r7',  name: 'Route 21 (Liberia – Nicoya)',         path: [[-85.43,10.00],[-85.45,10.15],[-85.30,9.85]] as [number,number][], congestion: 0.35 },
-  { id: 'r8',  name: 'Route 18 (SJO – Arenal)',             path: [[-84.08,9.93],[-84.43,10.33],[-84.70,10.46]] as [number,number][], congestion: 0.55 },
-  // Northern routes
-  { id: 'r9',  name: 'Route 1N (Liberia – Nicaragua)',      path: [[-85.43,10.00],[-85.55,10.45],[-85.65,10.78],[-85.73,11.00]] as [number,number][], congestion: 0.20 },
-  { id: 'r10', name: 'Route (SJO – Ciudad Quesada)',        path: [[-84.08,9.93],[-84.20,10.15],[-84.43,10.33]] as [number,number][], congestion: 0.48 },
-  { id: 'r11', name: 'Route 4 (Ciu.Quesada – Sarapiquí)',   path: [[-84.43,10.33],[-84.10,10.45],[-83.97,10.45]] as [number,number][], congestion: 0.32 },
-  { id: 'r12', name: 'Route (Sarapiquí – Tortuguero)',       path: [[-83.97,10.45],[-83.70,10.48],[-83.51,10.54]] as [number,number][], congestion: 0.22 },
-  { id: 'r13', name: 'Route 16 (Ciu.Quesada – Upala)',      path: [[-84.43,10.33],[-84.65,10.68],[-85.02,10.89]] as [number,number][], congestion: 0.18 },
-  { id: 'r14', name: 'Route (Ciu.Quesada – Los Chiles)',    path: [[-84.43,10.33],[-84.55,10.65],[-84.71,11.03]] as [number,number][], congestion: 0.15 },
-  // Caribbean coast
-  { id: 'r15', name: 'Route 36 (Limón – Tortuguero)',       path: [[-83.03,9.99],[-83.25,10.20],[-83.51,10.54]] as [number,number][], congestion: 0.30 },
-  { id: 'r16', name: 'Route 160 (Caribbean South)',         path: [[-83.03,9.99],[-82.95,9.82],[-82.83,9.73],[-82.76,9.66]] as [number,number][], congestion: 0.35 },
-  { id: 'r17', name: 'Route 10 (Cartago – Turrialba)',      path: [[-83.92,9.86],[-83.68,9.90],[-83.47,9.90]] as [number,number][], congestion: 0.42 },
-  // Guanacaste coast
-  { id: 'r18', name: 'Route (Liberia – Tamarindo)',         path: [[-85.43,10.00],[-85.60,10.20],[-85.84,10.30]] as [number,number][], congestion: 0.40 },
-  { id: 'r19', name: 'Route (Liberia – Playa Flamingo)',    path: [[-85.43,10.00],[-85.60,10.25],[-85.78,10.44]] as [number,number][], congestion: 0.32 },
-  { id: 'r20', name: 'Route (Santa Cruz – Sámara/Nosara)',  path: [[-85.58,10.27],[-85.50,10.05],[-85.52,9.88],[-85.65,9.98]] as [number,number][], congestion: 0.28 },
-  { id: 'r21', name: 'Route (Liberia – Santa Cruz)',        path: [[-85.43,10.00],[-85.55,10.15],[-85.58,10.27]] as [number,number][], congestion: 0.30 },
-  { id: 'r22', name: 'Route Cañas – Arenal',               path: [[-85.07,10.40],[-84.90,10.43],[-84.70,10.46]] as [number,number][], congestion: 0.30 },
-  // Pacific south
-  { id: 'r23', name: 'Route 243 (Puntarenas – Monteverde)', path: [[-84.83,9.97],[-84.83,10.10],[-84.82,10.30]] as [number,number][], congestion: 0.55 },
-  { id: 'r24', name: 'Route (Jacó – Puntarenas)',           path: [[-84.63,9.62],[-84.75,9.80],[-84.83,9.97]] as [number,number][], congestion: 0.45 },
-  { id: 'r25', name: 'Route (Puntarenas – Nicoya road)',    path: [[-84.83,9.97],[-85.10,10.05],[-85.30,9.85],[-85.45,10.15]] as [number,number][], congestion: 0.35 },
-  { id: 'r26', name: 'Route (Quepos – Dominical – Uvita)',  path: [[-84.14,9.39],[-83.95,9.28],[-83.73,9.13]] as [number,number][], congestion: 0.28 },
-  // Deep south
-  { id: 'r27', name: 'Route 8 (SJO – Palmar Sur)',          path: [[-84.08,9.93],[-83.80,9.30],[-83.47,8.95]] as [number,number][], congestion: 0.22 },
-  { id: 'r28', name: 'Route (Palmar Sur – Golfito)',        path: [[-83.47,8.95],[-83.30,8.75],[-83.18,8.63]] as [number,number][], congestion: 0.15 },
-  { id: 'r29', name: 'Route 237 (to San Vito)',             path: [[-83.47,8.95],[-83.20,9.00],[-82.98,8.82]] as [number,number][], congestion: 0.18 },
-  { id: 'r30', name: 'Route (Cartago – SJO ring)',          path: [[-83.92,9.86],[-83.97,9.89],[-84.08,9.93]] as [number,number][], congestion: 0.80 },
+// Road network — real OSM road paths from OSRM routing API
+// Paths fetched via scripts/fetch_routes.mjs + simplified with Douglas-Peucker
+const SEG_MAP = new Map(realRoutes.segments.map(s => [s.id, s.path as [number,number][]]));
+const SEG_META: { id: string; name: string; congestion: number }[] = [
+  { id: 'r1',  name: 'Route 27 (SJO – Jacó)',              congestion: 0.72 },
+  { id: 'r2',  name: 'Route 1 (Pan-Am North)',              congestion: 0.45 },
+  { id: 'r3',  name: 'Route 32 (SJO – Limón)',              congestion: 0.88 },
+  { id: 'r4',  name: 'Route 34 (Pacific Coast S)',          congestion: 0.30 },
+  { id: 'r5',  name: 'Route 1 (Pan-Am South)',              congestion: 0.38 },
+  { id: 'r6',  name: 'Route 2 (Cerro de la Muerte)',        congestion: 0.25 },
+  { id: 'r7',  name: 'Route 21 (Liberia – Nicoya)',         congestion: 0.35 },
+  { id: 'r8',  name: 'Route 18 (SJO – Arenal)',             congestion: 0.55 },
+  { id: 'r9',  name: 'Route 1N (Liberia – Nicaragua)',      congestion: 0.20 },
+  { id: 'r10', name: 'Route (SJO – Ciudad Quesada)',        congestion: 0.48 },
+  { id: 'r11', name: 'Route 4 (Ciu.Quesada – Sarapiquí)',   congestion: 0.32 },
+  { id: 'r12', name: 'Route (Sarapiquí – Caribbean)',       congestion: 0.22 },
+  { id: 'r13', name: 'Route 16 (Ciu.Quesada – Upala)',      congestion: 0.18 },
+  { id: 'r15', name: 'Route 36 (Limón – Caribbean)',        congestion: 0.30 },
+  { id: 'r16', name: 'Route 160 (Caribbean South)',         congestion: 0.35 },
+  { id: 'r17', name: 'Route 10 (Cartago – Turrialba)',      congestion: 0.42 },
+  { id: 'r18', name: 'Route (Liberia – Tamarindo)',         congestion: 0.40 },
+  { id: 'r19', name: 'Route (Liberia – Playa Flamingo)',    congestion: 0.32 },
+  { id: 'r20', name: 'Route (Santa Cruz – Sámara/Nosara)',  congestion: 0.28 },
+  { id: 'r21', name: 'Route (Liberia – Santa Cruz)',        congestion: 0.30 },
+  { id: 'r22', name: 'Route Cañas – Arenal',               congestion: 0.30 },
+  { id: 'r23', name: 'Route 243 (Puntarenas – Monteverde)', congestion: 0.55 },
+  { id: 'r24', name: 'Route (Jacó – Puntarenas)',           congestion: 0.45 },
+  { id: 'r25', name: 'Route (Puntarenas – Nicoya road)',    congestion: 0.35 },
+  { id: 'r26', name: 'Route (Quepos – Dominical – Uvita)',  congestion: 0.28 },
+  { id: 'r27', name: 'Route 8 (SJO – Palmar Sur)',         congestion: 0.22 },
+  { id: 'r28', name: 'Route (Palmar Sur – Golfito)',        congestion: 0.15 },
+  { id: 'r29', name: 'Route 237 (to San Vito)',             congestion: 0.18 },
+  { id: 'r30', name: 'Route (Cartago – SJO ring)',          congestion: 0.80 },
 ];
+export const ROAD_SEGMENTS = SEG_META.map(m => ({
+  ...m,
+  path: SEG_MAP.get(m.id) ?? [] as [number,number][],
+}));
 
 // 50 mobility routes for the Mobility Intelligence page
 export const MOBILITY_ROUTES = [

@@ -1,4 +1,5 @@
-import { ScatterplotLayer, ArcLayer, PathLayer, TextLayer } from '@deck.gl/layers';
+import { ScatterplotLayer, PathLayer, TextLayer } from '@deck.gl/layers';
+import realRoutes from '../../data/real_routes.json';
 import type { PageMapConfig, LayerBuilder, MobilityParticle } from './types';
 import { AIRPORTS, ROAD_SEGMENTS, FERRY_ROUTES, CITY_NODES } from './sharedData';
 import eventsData from '../../data/events.json';
@@ -30,18 +31,22 @@ function corridorColor(delay: number, alpha = 200): [number,number,number,number
   return                  [239, 68,  68,  alpha]; // severely delayed
 }
 
-// ── 8 top demand corridors (replacing 50-arc spaghetti) ──────────────────────
+// ── 8 top demand corridors — real OSM road paths from OSRM ───────────────────
 // delay = travel-time multiplier (1.0 = on-time, 2.0 = double normal time)
-const TOP_CORRIDORS = [
-  { from: [-84.21,9.99]  as [number,number], to: [-84.70,10.46] as [number,number], label: 'SJO → Arenal',      passengers: 840, delay: 1.2 },
-  { from: [-84.21,9.99]  as [number,number], to: [-84.14,9.39]  as [number,number], label: 'SJO → M.Antonio',   passengers: 620, delay: 1.5 },
-  { from: [-85.54,10.59] as [number,number], to: [-85.84,10.30] as [number,number], label: 'LIR → Tamarindo',   passengers: 480, delay: 1.7 },
-  { from: [-84.21,9.99]  as [number,number], to: [-84.63,9.62]  as [number,number], label: 'SJO → Jacó',        passengers: 520, delay: 2.8 },
-  { from: [-84.21,9.99]  as [number,number], to: [-84.82,10.30] as [number,number], label: 'SJO → Monteverde',  passengers: 490, delay: 1.1 },
-  { from: [-85.54,10.59] as [number,number], to: [-84.70,10.46] as [number,number], label: 'LIR → Arenal',      passengers: 360, delay: 1.2 },
-  { from: [-84.21,9.99]  as [number,number], to: [-83.03,9.99]  as [number,number], label: 'SJO → Limón',       passengers: 290, delay: 1.4 },
-  { from: [-84.21,9.99]  as [number,number], to: [-84.83,9.97]  as [number,number], label: 'SJO → Puntarenas',  passengers: 380, delay: 1.1 },
-];
+const CORRIDOR_META: Record<string, { label: string; passengers: number; delay: number }> = {
+  c1: { label: 'SJO → Arenal',     passengers: 840, delay: 1.2 },
+  c2: { label: 'SJO → M.Antonio',  passengers: 620, delay: 1.5 },
+  c3: { label: 'LIR → Tamarindo',  passengers: 480, delay: 1.7 },
+  c4: { label: 'SJO → Jacó',       passengers: 520, delay: 2.8 },
+  c5: { label: 'SJO → Monteverde', passengers: 490, delay: 1.1 },
+  c6: { label: 'LIR → Arenal',     passengers: 360, delay: 1.2 },
+  c7: { label: 'SJO → Limón',      passengers: 290, delay: 1.4 },
+  c8: { label: 'SJO → Puntarenas', passengers: 380, delay: 1.1 },
+};
+const TOP_CORRIDORS = realRoutes.corridors.map(c => ({
+  ...CORRIDOR_META[c.id],
+  path: c.path as [number, number][],
+}));
 
 // ── Parking lot color by occupancy ────────────────────────────────────────────
 type ParkingLot = typeof parkingData.lots[0];
@@ -190,38 +195,37 @@ export const buildMobilityLayers: LayerBuilder = ({ mobilityParticles, particleT
     })
   );
 
-  // ── LAYER 4: 8 top demand corridors ──────────────────────────────────────
+  // ── LAYER 4: 8 top demand corridors — real OSM road paths ────────────────
+  type Corridor = typeof TOP_CORRIDORS[0];
   lys.push(
-    new ArcLayer({
+    new PathLayer({
       id: 'mob-corridor-glow', data: TOP_CORRIDORS,
-      getSourcePosition: (d: typeof TOP_CORRIDORS[0]) => d.from,
-      getTargetPosition: (d: typeof TOP_CORRIDORS[0]) => d.to,
-      getSourceColor: (d: typeof TOP_CORRIDORS[0]) => corridorColor(d.delay, 35),
-      getTargetColor: (d: typeof TOP_CORRIDORS[0]) => corridorColor(d.delay, 10),
-      getWidth: (d: typeof TOP_CORRIDORS[0]) => Math.sqrt(d.passengers) / 3.5,
+      getPath: (d: Corridor) => d.path,
+      getColor: (d: Corridor) => corridorColor(d.delay, 40),
+      getWidth: (d: Corridor) => Math.sqrt(d.passengers) / 3.5,
       widthMinPixels: 6, widthMaxPixels: 18,
+      jointRounded: true, capRounded: true,
     }),
-    new ArcLayer({
+    new PathLayer({
       id: 'mob-corridor-core', data: TOP_CORRIDORS,
-      getSourcePosition: (d: typeof TOP_CORRIDORS[0]) => d.from,
-      getTargetPosition: (d: typeof TOP_CORRIDORS[0]) => d.to,
-      getSourceColor: (d: typeof TOP_CORRIDORS[0]) => corridorColor(d.delay, 220),
-      getTargetColor: (d: typeof TOP_CORRIDORS[0]) => corridorColor(d.delay, 55),
-      getWidth: (d: typeof TOP_CORRIDORS[0]) => Math.sqrt(d.passengers) / 8,
+      getPath: (d: Corridor) => d.path,
+      getColor: (d: Corridor) => corridorColor(d.delay, 230),
+      getWidth: (d: Corridor) => Math.sqrt(d.passengers) / 8,
       widthMinPixels: 1.5, widthMaxPixels: 5,
+      jointRounded: true, capRounded: true,
     })
   );
 
-  // Corridor labels at midpoint
+  // Corridor labels at path midpoint
   lys.push(new TextLayer({
     id: 'mob-corridor-lbl', data: TOP_CORRIDORS.filter(c => c.delay >= 1.5),
-    getPosition: (d: typeof TOP_CORRIDORS[0]) => {
-      const mid = [(d.from[0]+d.to[0])/2, (d.from[1]+d.to[1])/2, 0] as [number,number,number];
-      return mid;
+    getPosition: (d: Corridor) => {
+      const mid = d.path[Math.floor(d.path.length / 2)];
+      return [mid[0], mid[1], 0] as [number, number, number];
     },
-    getText: (d: typeof TOP_CORRIDORS[0]) => `${d.label}\n×${d.delay.toFixed(1)} delay`,
+    getText: (d: Corridor) => `${d.label}\n×${d.delay.toFixed(1)} delay`,
     getSize: 10,
-    getColor: (d: typeof TOP_CORRIDORS[0]) => corridorColor(d.delay, 230),
+    getColor: (d: Corridor) => corridorColor(d.delay, 230),
     fontWeight: 700, fontFamily: 'Inter, sans-serif',
     getTextAnchor: 'middle' as const,
     background: true, getBackgroundColor: [0,0,0,150], backgroundPadding: [3,2,3,2],
